@@ -1,113 +1,118 @@
-name: Update Profile Pulse
+name: Profile Pulse & Header
 
 on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - ".github/workflows/main.yml"
+      - "README.md"
   schedule:
-    - cron: "0 */12 * * *" # Setiap 12 jam
+    - cron: "0 */12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-pulse:
+  render-assets:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Generate header & activity SVG
+      - name: Generate luxury SVG assets
         env:
-          GITHUB_USERNAME: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p assets
           node -e '
           const fs = require("fs");
-          const user = process.env.GITHUB_USERNAME;
-          const headers = { "User-Agent": "github-action-pulse" };
-          if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+          const user = process.env.GH_USER;
+          const headers = { "User-Agent": "arshipz-pulse" };
+          if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
 
           (async () => {
             let events = [];
             try {
-              const res = await fetch(`https://api.github.com/users/${user}/events/public?per_page=100`, { headers });
-              if (res.ok) events = await res.json();
+              const r = await fetch(`https://api.github.com/users/${user}/events/public?per_page=100`, { headers });
+              if (r.ok) events = await r.json();
             } catch (_) {}
 
-            // Bangun matriks 52 minggu x 7 hari (nilai 0..4)
+            const dateStr = new Date().toISOString().slice(0, 10);
+
+            // Header SVG (editorial dark + champagne gold)
+            const header = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
+              <defs>
+                <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0B0D10"/>
+                  <stop offset="55%" stop-color="#13161C"/>
+                  <stop offset="100%" stop-color="#241C0E"/>
+                </linearGradient>
+                <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F0D078"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9E7622"/>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="998" height="218" rx="16" fill="url(#bg)" stroke="#2A2F3A" stroke-width="1.5"/>
+              <line x1="360" y1="42" x2="640" y2="42" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"/>
+              <text x="500" y="98" text-anchor="middle" fill="url(#gold)" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="54" font-weight="800" letter-spacing="10">ARSHIPZ</text>
+              <text x="500" y="136" text-anchor="middle" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="4">FOUNDER OF PARFIVRA · WEB ENGINEER</text>
+              <text x="500" y="174" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">DENPASAR, BALI · SYNCED ${dateStr}</text>
+            </svg>`;
+            fs.writeFileSync("assets/header.svg", header);
+
+            // Activity Pulse SVG (minimalist gold matrix)
             const cols = 52, rows = 7;
             const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
             const now = Date.now();
-            const dayMs = 86400000;
-
             for (const ev of events) {
-              const ageDays = Math.floor((now - new Date(ev.created_at).getTime()) / dayMs);
+              const ageDays = Math.floor((now - new Date(ev.created_at).getTime()) / 86400000);
               if (ageDays >= 0 && ageDays < cols * rows) {
-                const idxFromEnd = cols * rows - 1 - ageDays;
-                const c = Math.floor(idxFromEnd / rows);
-                const r = idxFromEnd % rows;
+                const idx = cols * rows - 1 - ageDays;
+                const c = Math.floor(idx / rows);
+                const r = idx % rows;
                 grid[r][c] = Math.min(4, grid[r][c] + 1);
               }
             }
+            const palette = ["#14171D", "#3B2E14", "#73571E", "#B3882B", "#E8C05A"];
+            const cell = 12, gap = 4, padX = 28, padY = 44;
+            const width = padX * 2 + cols * (cell + gap) - gap;
+            const height = padY + rows * (cell + gap) + 22;
 
-            const colors = ["#16191F", "#3A2E16", "#6E531E", "#A67C28", "#E0B14C"];
-            const cell = 11, gap = 3, padX = 24, padY = 22;
-            const width = padX * 2 + cols * (cell + gap);
-            const height = padY * 2 + rows * (cell + gap) + 26;
-
-            let rects = "";
+            let cells = "";
             for (let r = 0; r < rows; r++) {
               for (let c = 0; c < cols; c++) {
-                const v = grid[r][c];
                 const x = padX + c * (cell + gap);
                 const y = padY + r * (cell + gap);
-                rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${colors[v]}"/>`;
+                cells += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${palette[grid[r][c]]}"/>`;
               }
             }
 
-            const updated = new Date().toISOString().slice(0, 10);
-            const pulseSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-              <rect width="100%" height="100%" rx="12" fill="#0D0F12" stroke="#222730"/>
-              <text x="${padX}" y="16" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">RECENT PUBLIC ACTIVITY · ${events.length} EVENTS (30D WINDOW)</text>
-              ${rects}
-              <text x="${width - padX}" y="${height - 8}" text-anchor="end" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Updated ${updated}</text>
+            const pulse = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+              <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="14" fill="#0D0F13" stroke="#232832"/>
+              <text x="${padX}" y="26" fill="#D4AF37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">ACTIVITY PULSE · ${events.length} EVENTS</text>
+              <text x="${width - padX}" y="26" text-anchor="end" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">${dateStr}</text>
+              ${cells}
             </svg>`;
-            fs.writeFileSync("assets/activity-pulse.svg", pulseSvg);
-
-            const headerSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210">
-              <defs>
-                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0D0F12"/>
-                  <stop offset="60%" stop-color="#15181E"/>
-                  <stop offset="100%" stop-color="#221B0E"/>
-                </linearGradient>
-                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#E5B85C"/>
-                  <stop offset="100%" stop-color="#B8862D"/>
-                </linearGradient>
-              </defs>
-              <rect width="900" height="210" rx="14" fill="url(#bg)" stroke="#2A2F3A"/>
-              <text x="450" y="86" text-anchor="middle" fill="url(#gold)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="800" letter-spacing="6">ARSHIPZ</text>
-              <text x="450" y="124" text-anchor="middle" fill="#D1D5DB" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" letter-spacing="1.5">WEB DEVELOPER · FOUNDER OF PARFIVRA</text>
-              <text x="450" y="156" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Bali, Indonesia · ${updated}</text>
-            </svg>`;
-            fs.writeFileSync("assets/header.svg", headerSvg);
+            fs.writeFileSync("assets/activity-pulse.svg", pulse);
           })();
           '
 
-      - name: Commit updated SVG assets
+      - name: Commit assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/header.svg assets/activity-pulse.svg
           if git diff --staged --quiet; then
-            echo "No changes to commit"
+            echo "No asset changes"
           else
-            git commit -m "chore: update profile header and activity pulse"
+            git commit -m "chore: sync profile svg assets"
             git push
           fi

@@ -1,62 +1,63 @@
 <div align="center">
 
-<!-- Header SVG dinamis via GitHub Actions (fallback ke banner statis jika belum jalan) -->
-<img src="./assets/header.svg" alt="ARSHIPZ — Web Developer & Founder of PARFIVRA" width="100%" />
+<!-- Banner utama (di-generate Action ke assets/header.svg; pakai capsule badge biar tetap rapi) -->
+<a href="https://github.com/aryzzzzp/parfivra">
+  <img src="./assets/header.svg" alt="ARSHIPZ — Founder of PARFIVRA" width="100%" />
+</a>
 
 <br/>
 
-<p>
-  <code>Building calm, fast web products &amp; scent-driven commerce.</code>
-</p>
+<sub><code>WEB DEVELOPER · FOUNDER OF PARFIVRA · BALI</code></sub>
 
-<p>
-  <a href="https://parfivra.com"><img src="https://img.shields.io/badge/PARFIVRA-Founder-C89B3C?style=for-the-badge&logo=sparkles&logoColor=0D0F12" alt="Parfivra Founder"/></a>
-  <a href="https://YOUR_PORTFOLIO_URL"><img src="https://img.shields.io/badge/Portfolio-Live-181B20?style=for-the-badge&logo=vercel&logoColor=E5E7EB" alt="Portfolio"/></a>
-  <a href="https://tiktok.com/@YOUR_HANDLE"><img src="https://img.shields.io/badge/TikTok-Live-181B20?style=for-the-badge&logo=tiktok&logoColor=E5E7EB" alt="TikTok"/></a>
-  <a href="https://instagram.com/YOUR_HANDLE"><img src="https://img.shields.io/badge/Instagram-Studio-181B20?style=for-the-badge&logo=instagram&logoColor=E5E7EB" alt="Instagram"/></a>
-</p>
+<br/><br/>
+
+<a href="https://github.com/aryzzzzp/parfivra"><img src="https://img.shields.io/badge/PARFIVRA-FOUNDER-D4AF37?style=flat-square&labelColor=111317&color=D4AF37" alt="PARFIVRA Founder"/></a>
+<a href="https://YOUR_PORTFOLIO_URL"><img src="https://img.shields.io/badge/PORTFOLIO-LIVE-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="Portfolio"/></a>
+<a href="https://tiktok.com/@YOUR_HANDLE"><img src="https://img.shields.io/badge/TIKTOK-LIVE-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="TikTok"/></a>
+<a href="https://instagram.com/YOUR_HANDLE"><img src="https://img.shields.io/badge/INSTAGRAM-STUDIO-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="Instagram"/></a>
 
 </div>
 
----
+<br/>
 
-### About
+> *"Quiet precision in code. Character in every bottle."*
 
-**ARSHIPZ** (Arya) — Web developer based in **Bali, Indonesia**, and **Founder of PARFIVRA**.  
-I design and ship clean interfaces, full-stack catalogs, and practical digital tools with quiet precision.
+<br/>
 
-- **Current focus:** Scaling **PARFIVRA** (digital storefront, customer insights, creator collabs)
-- **Engineering stack:** Next.js (App Router), TypeScript, Tailwind CSS, Supabase, Vercel
+### Flagship & Works
 
----
+<table>
+  <tr>
+    <td width="34%" valign="top">
+      <strong>PARFIVRA</strong> ✦<br/>
+      <sub><code>FOUNDER</code> · <code>NEXT.JS</code> · <code>SUPABASE</code></sub><br/><br/>
+      Luxury fragrance house &amp; digital storefront crafted for modern curation.
+    </td>
+    <td width="33%" valign="top">
+      <strong>Portofolio</strong><br/>
+      <sub><code>UI / WEB</code> · <code>TYPESCRIPT</code></sub><br/><br/>
+      Selected builds, interactive interfaces, and engineering notes.
+    </td>
+    <td width="33%" valign="top">
+      <strong>aboutme</strong><br/>
+      <sub><code>IDENTITY</code> · <code>HTML / CSS</code></sub><br/><br/>
+      Minimalist profile card and personal links.
+    </td>
+  </tr>
+</table>
 
-### Featured & Founder Work
+<br/>
 
-| Project | Role | Stack | Summary |
-| :--- | :--- | :--- | :--- |
-| **[PARFIVRA](https://github.com/aryzzzzp/parfivra)** | **Founder & Builder** | `Next.js` `TypeScript` `Supabase` | Fragrance brand storefront, curation & customer flow. |
-| **[Portofolio](https://github.com/aryzzzzp/portofolio)** | Creator | `TypeScript` `Tailwind` | Personal showcase for web & UI engineering. |
-| **[aboutme](https://github.com/aryzzzzp/aboutme)** | Creator | `HTML` `CSS` | Minimalist intro & identity landing page. |
+### Stack
 
----
-
-### Tech Stack
-
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,supabase,nodejs,git,github,vercel&perline=6&theme=dark" alt="Tech Stack"/>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,supabase,nodejs,git,vercel&theme=dark&perline=8" alt="Stack"/>
 </p>
 
----
+<br/>
 
-### Automated Activity & Pulse
+### Activity Pulse
 
-<!-- Diperbarui otomatis oleh GitHub Actions -->
-<!-- ACTIVITY_START -->
 <p align="center">
   <img src="./assets/activity-pulse.svg" alt="Activity Pulse" width="100%" />
-</p>
-<!-- ACTIVITY_END -->
-
-<p align="right">
-  <sub>Synced via GitHub Actions · Bali, ID</sub>
 </p>
