@@ -1,63 +1,52 @@
 <div align="center">
 
-<!-- Banner utama (di-generate Action ke assets/header.svg; pakai capsule badge biar tetap rapi) -->
-<a href="https://github.com/aryzzzzp/parfivra">
-  <img src="./assets/header.svg" alt="ARSHIPZ — Founder of PARFIVRA" width="100%" />
+<a href="https://arypklz.vercel.app/">
+  <img src="./assets/header.svg" alt="ARSHIPZ — Web Developer" width="100%" />
 </a>
 
 <br/>
 
-<sub><code>WEB DEVELOPER · FOUNDER OF PARFIVRA · BALI</code></sub>
-
-<br/><br/>
-
-<a href="https://github.com/aryzzzzp/parfivra"><img src="https://img.shields.io/badge/PARFIVRA-FOUNDER-D4AF37?style=flat-square&labelColor=111317&color=D4AF37" alt="PARFIVRA Founder"/></a>
-<a href="https://YOUR_PORTFOLIO_URL"><img src="https://img.shields.io/badge/PORTFOLIO-LIVE-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="Portfolio"/></a>
-<a href="https://tiktok.com/@YOUR_HANDLE"><img src="https://img.shields.io/badge/TIKTOK-LIVE-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="TikTok"/></a>
-<a href="https://instagram.com/YOUR_HANDLE"><img src="https://img.shields.io/badge/INSTAGRAM-STUDIO-E5E7EB?style=flat-square&labelColor=111317&color=242933" alt="Instagram"/></a>
+<a href="https://arypklz.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-LIVE-161A22?style=flat-square&color=2A3140" alt="Portfolio"/></a>
+<a href="https://github.com/aryzzzzp/parfivra"><img src="https://img.shields.io/badge/PARFIVRA-PROJECT-161A22?style=flat-square&color=8C6D2E" alt="PARFIVRA"/></a>
+<a href="https://www.tiktok.com/@arshipz"><img src="https://img.shields.io/badge/TIKTOK-@ARSHIPZ-161A22?style=flat-square&color=2A3140" alt="TikTok"/></a>
+<a href="https://www.instagram.com/arynkiz"><img src="https://img.shields.io/badge/INSTAGRAM-@ARYNKIZ-161A22?style=flat-square&color=2A3140" alt="Instagram"/></a>
 
 </div>
 
 <br/>
 
-> *"Quiet precision in code. Character in every bottle."*
+> *Code that reads like prose. Crafting clean interfaces with quiet precision.*
 
-<br/>
-
-### Flagship & Works
+### Selected Work
 
 <table>
   <tr>
     <td width="34%" valign="top">
-      <strong>PARFIVRA</strong> ✦<br/>
-      <sub><code>FOUNDER</code> · <code>NEXT.JS</code> · <code>SUPABASE</code></sub><br/><br/>
-      Luxury fragrance house &amp; digital storefront crafted for modern curation.
+      <strong>PARFIVRA</strong><br/>
+      <sub><code>Next.js</code> · <code>TypeScript</code> · <code>Supabase</code></sub><br/><br/>
+      Minimalist fragrance storefront &amp; catalog experience.
     </td>
     <td width="33%" valign="top">
       <strong>Portofolio</strong><br/>
-      <sub><code>UI / WEB</code> · <code>TYPESCRIPT</code></sub><br/><br/>
-      Selected builds, interactive interfaces, and engineering notes.
+      <sub><code>TypeScript</code> · <code>Tailwind</code> · <code>Vercel</code></sub><br/><br/>
+      Personal web showcase, UI experiments, and live builds.
     </td>
     <td width="33%" valign="top">
       <strong>aboutme</strong><br/>
-      <sub><code>IDENTITY</code> · <code>HTML / CSS</code></sub><br/><br/>
-      Minimalist profile card and personal links.
+      <sub><code>HTML</code> · <code>CSS</code></sub><br/><br/>
+      Clean intro card and social links.
     </td>
   </tr>
 </table>
 
-<br/>
-
-### Stack
+### Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,supabase,nodejs,git,vercel&theme=dark&perline=8" alt="Stack"/>
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,supabase,nodejs,git,github,vercel&theme=dark&perline=6" alt="Tech Stack"/>
 </p>
 
-<br/>
+### Activity
 
-### Activity Pulse
-
-<p align="center">
-  <img src="./assets/activity-pulse.svg" alt="Activity Pulse" width="100%" />
-</p>
+<a href="https://github.com/aryzzzzp">
+  <img src="./assets/activity-pulse.svg" alt="Activity" width="100%" />
+</a>
