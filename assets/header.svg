@@ -1,19 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
     <defs>
       <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0B0D10"/>
-        <stop offset="55%" stop-color="#13161C"/>
-        <stop offset="100%" stop-color="#241C0E"/>
+        <stop offset="0%" stop-color="#0B0D11"/>
+        <stop offset="55%" stop-color="#141820"/>
+        <stop offset="100%" stop-color="#1F1A11"/>
       </linearGradient>
-      <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#F0D078"/>
-        <stop offset="50%" stop-color="#D4AF37"/>
-        <stop offset="100%" stop-color="#9E7622"/>
+      <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#E5B85C" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#E5B85C" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F3D382"/>
+        <stop offset="100%" stop-color="#C89B3C"/>
       </linearGradient>
     </defs>
-    <rect x="1" y="1" width="998" height="218" rx="16" fill="url(#bg)" stroke="#2A2F3A" stroke-width="1.5"/>
-    <line x1="360" y1="42" x2="640" y2="42" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="500" y="98" text-anchor="middle" fill="url(#gold)" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="54" font-weight="800" letter-spacing="10">ARSHIPZ</text>
-    <text x="500" y="136" text-anchor="middle" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="4">FOUNDER OF PARFIVRA · WEB ENGINEER</text>
-    <text x="500" y="174" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">DENPASAR, BALI · SYNCED 2026-12-21</text>
+    <rect x="1" y="1" width="1198" height="238" rx="16" fill="url(#bg)"/>
+    <rect x="1" y="1" width="1198" height="238" rx="16" fill="url(#glow)"/>
+    <rect x="1" y="1" width="1198" height="238" rx="16" fill="none" stroke="#2B313D"/>
+    <text x="600" y="114" text-anchor="middle" fill="url(#titleGrad)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="10">ARSHIPZ</text>
+    <text x="600" y="154" text-anchor="middle" fill="#D1D5DB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" letter-spacing="4">WEB DEVELOPER  ·  BALI, INDONESIA</text>
+    <text x="600" y="190" text-anchor="middle" fill="#7C8594" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">10 PUBLIC REPOS  ·  UPDATED 2026-12-21</text>
   </svg>
